@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "outfit_combos",
+  "info": {
+    "singularName": "outfit-combo",
+    "pluralName": "outfit-combos",
+    "displayName": "Outfit Combo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "decimal"
+    },
+    "clothing_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::clothing-item.clothing-item"
+    },
+    "date": {
+      "type": "date"
+    },
+    "outfit_notes": {
+      "type": "richtext"
+    }
+  }
+}

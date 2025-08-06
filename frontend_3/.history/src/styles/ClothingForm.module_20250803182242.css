@@ -1,0 +1,5 @@
+.input {
+    width: "100%";
+    background-color: var(--mantine-color-body)
+    marginTop: "0.2rem", border: "none", padding: "0.2rem 0.4rem", borderRadius: "3px"
+}

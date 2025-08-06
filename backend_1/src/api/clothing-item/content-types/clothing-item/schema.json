@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "clothing_items",
+  "info": {
+    "singularName": "clothing-item",
+    "pluralName": "clothing-items",
+    "displayName": "Clothing Item"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "brand": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Tops",
+        "Bottoms",
+        "One-pieces",
+        "Shoes",
+        "Accessories",
+        "Outerwear"
+      ]
+    },
+    "color": {
+      "type": "json"
+    },
+    "fit": {
+      "type": "enumeration",
+      "enum": [
+        "Fitted",
+        "Boxy",
+        "Oversized",
+        "Goldilocks"
+      ]
+    },
+    "cost": {
+      "type": "decimal"
+    },
+    "wears_25": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
