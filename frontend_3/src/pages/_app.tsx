@@ -4,7 +4,7 @@ import { MantineProvider, createTheme } from "@mantine/core";
 import Navbar from "@/components/Navbar";
 
 import "@mantine/core/styles.css";
-import { theme } from "/Users/sheebang/wardrobe/frontend_3/theme";
+import { theme } from "/Users/sheebang/Websites/wardrobe/frontend_3/theme";
 
 export default function App({ Component, pageProps }: AppProps) {
   

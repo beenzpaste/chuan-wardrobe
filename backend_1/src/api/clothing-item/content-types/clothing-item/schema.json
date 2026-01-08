@@ -57,6 +57,9 @@
     "wears_25": {
       "type": "integer",
       "default": 0
+    },
+    "notes": {
+      "type": "richtext"
     }
   }
 }

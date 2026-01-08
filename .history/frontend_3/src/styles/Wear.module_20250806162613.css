@@ -1,0 +1,83 @@
+/*/*//* Styles for the Wear page */
+
+.page {
+  --gray-rgb: 0, 0, 0;
+  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
+  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
+
+  --button-primary-hover: #383838;
+  --button-secondary-hover: #f2f2f2;
+
+  display: grid;
+  grid-template-rows: 20vw 1fr 20vww;
+  align-items: center;
+  justify-items: left;
+  min-height: 100dvh; /* or fallback to 100vh if needed */
+  margin: 10vh;
+  margin-left: 20vw;
+  margin-right: 20vw;
+  gap: 40px;
+  font-family: var(--font-geist-sans);
+  overflow-x: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --gray-rgb: 255, 255, 255;
+    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
+    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
+
+    --button-primary-hover: #f2f2f2;
+    --button-secondary-hover: #383838;
+  }
+}
+
+.mainHeader {
+  font-family: "Inknut Antiqua";
+  font-size: 2.5rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scrollContainer {
+  display: flex;
+  flex-direction: row;
+  width: 60vw;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 20px;
+  gap: 16px;
+  min-height: 200px;
+}
+
+.card {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 180px;
+  background-color: var(--gray-alpha-100);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: start;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  background-color: var(--gray-alpha-200);
+}
+
+.datePickerContainer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}

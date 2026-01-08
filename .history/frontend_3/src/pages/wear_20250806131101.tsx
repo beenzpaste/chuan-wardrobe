@@ -1,0 +1,138 @@
+import { useEffect, useState } from "react";
+import dayjs, { Dayjs } from 'dayjs';
+import { DatePickerInput } from '@mantine/dates';
+import Image from "next/image";
+import styles from "@/styles/Collection.module.css"; 
+import Modal from "@/components/Modal";
+import ClothingForm from "@/components/ClothingForm";
+import ClothingCard from "@/components/ClothingCard";
+import { ClothingItem } from "@/types";
+import '@mantine/core/styles.css';
+import '@mantine/dates/styles.css';
+
+
+type ItemsByCategory = {
+  [category: string]: ClothingItem[];
+};
+
+export default function Wear() {
+  const [itemsByCategory, setItemsByCategory] = useState<ItemsByCategory>({});
+  const [loading, setLoading] = useState(true);
+  const [selectedItem, setSelectedItem] = useState<ClothingItem | null>(null);
+  const [dateVal, setDateVal] = useState<string | null>(null);
+
+  async function fetchData() {
+    try {
+      const res = await fetch("http://localhost:1337/api/clothing-items?populate=image");
+      const json = await res.json();
+
+      console.log("Clothing item response:", json);
+
+
+      const items: ClothingItem[] = json.data.map((entry: any) => ({
+        ...entry, // Pulls in all raw fields
+        color: Array.isArray(entry.color)
+          ? entry.color
+          : [],
+        wears_25: entry.wears_25 || 0, // Assuming wears_25 is a number, adjust if needed
+        createDate: entry.createdAt,
+        cost: typeof entry.cost === "number" ? entry.cost : "",
+        image: entry.image?.url
+          ? {
+            url: entry.image.url,
+            alternativeText: entry.image.alternativeText || entry.name,
+          }
+          : undefined,
+      }));
+
+      const grouped = items.reduce((groups: ItemsByCategory, item) => {
+        const cat = item.category || "Uncategorized";
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(item);
+        return groups;
+      }, {});
+
+      setItemsByCategory(grouped);
+    } catch (err) {
+      console.error("Failed to fetch items:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  if (loading) return <p className="p-4">Loading...</p>;
+
+  return (
+    <div className={styles.page}>
+
+      <h1 className={styles.mainHeader}>Wear Tracker</h1>
+      <DatePickerInput
+      label="Pick date"
+      placeholder="Pick date"
+      onChange={setDateVal}
+    />
+
+      {Object.entries(itemsByCategory).map(([category, items]) => (
+        <div key={category} className={styles.row}>
+          <h2 style={{ fontWeight: "600", fontSize: "1.2rem" }}>{category}</h2>
+          <div className={styles.scrollContainer}>
+
+            <div
+              className={styles.card}
+              // onClick={() => setShowFormForCategory(category)}
+              style={{ fontSize: "2rem", fontWeight: "bold", justifyContent: "center", cursor: "pointer" }}
+            >
+              +
+            </div>
+
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className={styles.card}
+                onClick={() => setSelectedItem(item)}
+                style={{ cursor: "pointer" }}
+              >
+                {item.image ? (
+                  <Image
+                    src={`http://localhost:1337${item.image.url}`}
+                    alt={item.image.alternativeText || item.name}
+                    width={120}
+                    height={120}
+                    style={{ objectFit: "cover", borderRadius: "8px" }}
+                  />
+                ) : (
+                  <Image
+                    className={styles.logo}
+                    src="/shirt.png"
+                    alt="empty shirt"
+                    width={110}
+                    height={110}
+                    priority
+                  />
+                )}
+                <p style={{ marginTop: "0.5rem" }}>{item.name}</p>
+              </div>
+            ))}
+
+            {selectedItem && (
+              <Modal onClose={() => {
+                setSelectedItem(null);
+              }}>
+                  <ClothingCard
+                    item={selectedItem}
+                    onEdit={() => {fetchData();}}
+                  />
+              </Modal>
+            )}
+
+          </div>
+        </div>
+      ))
+      }
+    </div >
+  );
+}

@@ -27,6 +27,9 @@
     },
     "outfit_notes": {
       "type": "richtext"
+    },
+    "repeat_25": {
+      "type": "integer"
     }
   }
 }

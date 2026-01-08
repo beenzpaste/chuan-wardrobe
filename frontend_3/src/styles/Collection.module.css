@@ -1,3 +1,5 @@
+/*/*//* Styles for the Collection */
+
 .page {
   --gray-rgb: 0, 0, 0;
   --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
@@ -72,4 +74,3 @@
   transform: scale(1.02);
   background-color: var(--gray-alpha-200);
 }
-

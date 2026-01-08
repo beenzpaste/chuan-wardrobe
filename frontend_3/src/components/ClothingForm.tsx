@@ -178,11 +178,11 @@ export default function ClothingForm({
                     />
                 </label>
             </div>
-            <button type="submit" style={{ marginTop: "1rem", backgroundColor: "var(--mantine-color-gray-1)",color: 'var(--mantine-color-black)', padding: "0.5rem 1rem", borderRadius: "4px", border: "none" }}>
+            <button type="submit" className={styles.submitButton}>
                 Submit
             </button>
             {initialData && (
-                <button type="button" onClick={handleDelete} style={{ marginLeft: "1rem", backgroundColor: "var(--mantine-color-red-9)", color: 'var(--mantine-color-white)', padding: "0.5rem 1rem", borderRadius: "4px", border: "none" }}>
+                <button type="button" onClick={handleDelete} className={styles.deleteButton}>
                     Delete
                 </button>
             )}

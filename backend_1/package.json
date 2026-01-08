@@ -40,5 +40,8 @@
   "strapi": {
     "uuid": "bb556ecd-bb7c-4222-a80e-27ddd9844df1",
     "installId": "ddae7f1418c71e0e14d85d18ded6bff55413777472920fa34780cb8fc8bf47fd"
+  },
+  "volta": {
+    "node": "22.21.1"
   }
 }
